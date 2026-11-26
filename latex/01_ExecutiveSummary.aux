@@ -1,0 +1,31 @@
+%=============================================================================
+%  SOURCE CODE AND COMPUTATION LOGS
+%
+%  Every script that produced a number, a figure, or a table of the report is
+%  printed here from its file, with the log of its run, so that a reader can
+%  audit the work without the repository. One section per file.
+%
+%    \lstinputlisting[language=Python]{code/your_script.py}
+%    \lstinputlisting[language=SQL]{code/your_query.sql}
+%    \lstinputlisting[style=log]{generated/your_log.txt}
+%
+%  A wide log reads better on a landscape page:
+%    \begin{landscape} \lstinputlisting[style=log]{...} \end{landscape}
+%
+%  MDC 4153 project: the 28 listings of the project document are not repeated
+%  here (state in Appendix A that you ran them as printed). Print the code you
+%  wrote or changed: the nine steps the document asks you to write, and any
+%  listing you changed. Comment your code (rule 5).
+%=============================================================================
+\chapter{Source Code and Computation Logs}\label{app:code}
+
+\ifProjectMode
+\noindent The listings of the project document were run as printed and are not repeated here. This
+appendix holds the code that I wrote or changed. \placeholder{Replace the example below with your own files, one section per file.}
+\fi
+
+\section{\texorpdfstring{Script \texttt{code/example\_numbers.py}}{Script code/example\_numbers.py}}\label{app:code-example}
+\lstinputlisting[language=Python]{code/example_numbers.py}
+
+\section{\texorpdfstring{Log of \texttt{code/example\_numbers.py}}{Log of code/example\_numbers.py}}\label{app:log-example}
+\lstinputlisting[style=log]{generated/example_numbers_log.txt}

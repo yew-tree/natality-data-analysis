@@ -1,0 +1,206 @@
+%=============================================================================
+%  PREAMBLE OF THE REPORT TEMPLATE
+%  Page layout, fonts, colors, headings, headers and footers, code listings,
+%  bibliography, and the few commands that the chapter files use.
+%  You should not need to edit this file: the document information lives in
+%  report.tex.
+%=============================================================================
+
+%------------------------------ Page and fonts --------------------------------
+\usepackage[letterpaper,margin=1in,headheight=30pt,headsep=0.25in,footskip=0.45in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+
+%------------------------------ Colors ----------------------------------------
+% Accessible colors (contrast above the WCAG AA level on white).
+\definecolor{Accent}{HTML}{1A4D8F}          % navy: headings, rules, links
+\definecolor{AccentDark}{HTML}{0D2B52}
+\definecolor{TextGray}{HTML}{202124}
+\definecolor{PlaceholderGray}{HTML}{6B6B6B}
+\definecolor{CodeBackground}{HTML}{F8F8F8}
+\definecolor{CodeKeyword}{HTML}{005F9E}
+\definecolor{CodeString}{HTML}{B34700}
+\definecolor{CodeComment}{HTML}{3B7A57}
+\definecolor{CodeNumber}{HTML}{5E35B1}
+\definecolor{FrameGray}{HTML}{BDBDBD}
+
+%------------------------------ Tables, figures, lists ------------------------
+\usepackage{array,booktabs,longtable}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{pdflscape}                       % landscape pages for wide tables and logs
+\usepackage[most]{tcolorbox}
+\usepackage[font=small,labelfont={bf,sf},skip=4pt,singlelinecheck=false]{caption}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.15}
+
+%------------------------------ Headings --------------------------------------
+\usepackage{titlesec}
+\titleformat{\chapter}[block]
+  {\normalfont\sffamily\LARGE\bfseries\color{Accent}}{\thechapter}{0.7em}{}
+  [\vspace{3pt}{\color{Accent}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\normalfont\sffamily\Large\bfseries\color{Accent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalfont\sffamily\large\bfseries\color{AccentDark}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalfont\sffamily\normalsize\bfseries}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{3pt}
+% After \appendix the chapters read "Appendix A", "Appendix B", ...
+\appto\appendix{%
+  \titleformat{\chapter}[block]
+    {\normalfont\sffamily\LARGE\bfseries\color{Accent}}{\appendixname~\thechapter}{0.7em}{}
+    [\vspace{3pt}{\color{Accent}\titlerule[0.8pt]}]}
+
+%------------------------------ Table of contents -----------------------------
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\normalfont\sffamily\LARGE\bfseries\color{Accent}}
+\renewcommand{\cftaftertoctitle}{\par\vspace{3pt}{\color{Accent}\hrule height 0.8pt}}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{14pt}
+\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecnumwidth}{3.4em}
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+%------------------------------ Headers and footers ---------------------------
+% Left of every header: the logo when report.tex names one, the organization
+% otherwise. Right: the short title. Footer: version and date, the replicate
+% (project) or the classification (professional), and "Page x of y".
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\newcommand{\HeaderLeft}{%
+  \ifdefempty{\TheLogo}{\footnotesize\sffamily\TheOrganization}{%
+    \IfFileExists{\TheLogo}{\includegraphics[height=0.8cm]{\TheLogo}}{\footnotesize\sffamily\TheOrganization}}}
+\newcommand{\FooterCenter}{\ifProjectMode Replicate $K$~=~\TheReplicate\else\TheClassification\fi}
+\newcommand{\ReportHeadFoot}{%
+  \fancyhf{}%
+  \fancyhead[L]{\HeaderLeft}%
+  \fancyhead[R]{\footnotesize\scshape\TheShortTitle}%
+  \fancyfoot[L]{\footnotesize Version \TheVersion. \TheDate}%
+  \fancyfoot[C]{\footnotesize\FooterCenter}%
+  \fancyfoot[R]{\footnotesize Page \thepage\ of \pageref*{LastPage}}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+  \renewcommand{\footrulewidth}{0pt}}
+\ReportHeadFoot                              % every page in the style "fancy"
+\fancypagestyle{plain}{\ReportHeadFoot}      % the opening page of each chapter
+
+%------------------------------ Code listings ---------------------------------
+\usepackage{listings}
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{TextGray},
+  backgroundcolor=\color{CodeBackground},
+  keywordstyle=\bfseries\color{CodeKeyword},
+  commentstyle=\itshape\color{CodeComment},
+  stringstyle=\color{CodeString},
+  numberstyle=\tiny\color{CodeNumber},
+  frame=single, rulecolor=\color{FrameGray},
+  numbers=left, numbersep=6pt,
+  columns=fullflexible, keepspaces=true, upquote=true,
+  showstringspaces=false, breaklines=true, tabsize=4,
+  aboveskip=8pt, belowskip=8pt}
+\lstdefinestyle{log}{language={}, numbers=none, keywordstyle={}, commentstyle={}, stringstyle={},
+  basicstyle=\ttfamily\scriptsize\color{TextGray}}
+
+%------------------------------ Bibliography ----------------------------------
+% Compile with biber (latexmk and Overleaf do it for you). Other styles:
+% style=authoryear, style=apa (needs the biblatex-apa package), style=ieee.
+\usepackage{csquotes}
+\usepackage[backend=biber,style=numeric,sorting=nyt,maxbibnames=99]{biblatex}
+\addbibresource{References.bib}
+
+%------------------------------ Links (load late) -----------------------------
+\usepackage[colorlinks=true,linkcolor=Accent,citecolor=Accent,urlcolor=Accent,
+            bookmarksnumbered=true]{hyperref}
+\usepackage{refcount}
+
+%------------------------------ Numbers computed by code ----------------------
+% Every number of the report comes from a script that writes it as a macro in
+% generated/numbers.tex (see code/example_numbers.py). Never type a result by hand.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{%
+  \PackageWarningNoLine{template}{generated/numbers.tex is missing: run python code/example_numbers.py}}
+
+%=============================================================================
+%  COMMANDS FOR THE CHAPTER FILES
+%=============================================================================
+
+% \placeholder{...}: template text that you must replace. It prints in gray
+% brackets, and the number left is shown under the table of contents.
+\newcounter{placeholders}
+\DeclareRobustCommand{\placeholder}[1]{%
+  \leavevmode\stepcounter{placeholders}{\color{PlaceholderGray}\itshape[#1]}}
+\providecommand{\PlaceholdersLastRun}{0}
+\makeatletter
+\AtEndDocument{%
+  \immediate\write\@mainaux{\string\gdef\string\PlaceholdersLastRun{\the\value{placeholders}}}%
+  \ifnum\value{placeholders}>0
+    \PackageWarningNoLine{template}{\the\value{placeholders}\space placeholders remain in this document}%
+  \fi}
+\makeatother
+
+% A box for the one finding that a reader must take away.
+\newtcolorbox{keyfinding}{enhanced,breakable,colback=Accent!5,colframe=Accent,boxrule=0pt,
+  leftrule=3pt,arc=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\normalsize}
+
+% A box for the notes of the template itself. Delete them in your report.
+\newtcolorbox{templatenote}[1][Template note: delete this box in your report]{enhanced,breakable,
+  colback=black!3,colframe=black!45,boxrule=0.4pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,
+  fonttitle=\sffamily\bfseries\small,title={#1},fontupper=\small}
+
+% The executive summary has a length limit. The pages it spans are measured on
+% every run and reported under the table of contents when it runs long.
+\newcommand{\ExecSummaryLimit}{2}
+\newcommand{\ExecSummaryBegin}{\label{execsummary:begin}}
+\newcommand{\ExecSummaryEnd}{\label{execsummary:end}}
+\newcommand{\ExecSummaryPages}{%
+  \the\numexpr\getpagerefnumber{execsummary:end}-\getpagerefnumber{execsummary:begin}+1\relax}
+
+% Notes under the table of contents while the report is a draft.
+\newcommand{\DraftNotes}{%
+  \ifnum\PlaceholdersLastRun>0
+    \begin{tcolorbox}[colback=red!4,colframe=red!55!black,boxrule=0.5pt,arc=2pt,
+                      fonttitle=\sffamily\bfseries\small,title={Draft}]
+    This document still holds \PlaceholdersLastRun\ placeholders: the gray text in brackets. Replace
+    every one before you hand the report in; this box disappears when none is left.
+    \end{tcolorbox}
+  \fi
+  \ifnum\getpagerefnumber{execsummary:end}>0
+    \ifnum\ExecSummaryPages>\ExecSummaryLimit\relax
+      \begin{tcolorbox}[colback=red!4,colframe=red!55!black,boxrule=0.5pt,arc=2pt,
+                        fonttitle=\sffamily\bfseries\small,title={Executive summary too long}]
+      The executive summary runs to \ExecSummaryPages\ pages; the limit is \ExecSummaryLimit.
+      \end{tcolorbox}
+      \PackageWarningNoLine{template}{The executive summary runs to \ExecSummaryPages\space pages; the limit is \ExecSummaryLimit}%
+    \fi
+  \fi}
+
+% MDC 4153 project: a heading for each section of the project document, one
+% heading per numbered answer, and one marker per lettered part.
+\newcommand{\ProjectSection}[2]{%
+  \section*{Section #1. #2}\phantomsection\addcontentsline{toc}{section}{Section #1. #2}}
+\newcommand{\Answer}[2]{%
+  \subsection*{Answer \##1. #2}\phantomsection\addcontentsline{toc}{subsection}{Answer \##1. #2}}
+\newcommand{\Part}[1]{\par\smallskip\noindent\textbf{(#1)}\enspace}
+
+% MDC 4153 project: a figure drawn by a listing of the project document. Copy the
+% file the listing saved (project_fig1.png, ...) into figures/. Until then a
+% frame marks its place.
+\newcommand{\ProjectFigure}[3]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{figures/#1}{\includegraphics[width=0.85\linewidth]{figures/#1}}{%
+    \fbox{\parbox[c][3cm][c]{0.8\linewidth}{\centering\small\placeholder{Copy \texttt{\detokenize{#1}} into \texttt{figures/}}}}}
+  \caption{#2}\label{#3}
+  \end{figure}}
+
+% Rows of the document-information table that exist only in one of the two modes.
+\ifProjectMode
+  \newcommand{\ReplicateRow}{Replicate & $K$~=~\TheReplicate; holdout $K + 37$ \\}
+\else
+  \newcommand{\ReplicateRow}{}
+\fi
+\ifdefempty{\TheObsolescenceDate}{\newcommand{\DiscardRow}{}}{\newcommand{\DiscardRow}{Discard after & \TheObsolescenceDate \\}}

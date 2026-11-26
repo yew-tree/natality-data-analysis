@@ -1,0 +1,131 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{kuczmarski2002}{report}{}{}
+      \name{author}{10}{}{%
+        {{hash=9fb586451da3c71ea1663b2712b5c8b0}{%
+           family={Kuczmarski},
+           familyi={K\bibinitperiod},
+           given={Robert\bibnamedelima J.},
+           giveni={R\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=1e0fde3272787db657f95b0639e56246}{%
+           family={Ogden},
+           familyi={O\bibinitperiod},
+           given={Cynthia\bibnamedelima L.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+        {{hash=025459ca8856e223bab76658ec4fb4ca}{%
+           family={Guo},
+           familyi={G\bibinitperiod},
+           given={Shumei\bibnamedelima S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=6bcfa7e3a224f028a6855788709e9e6b}{%
+           family={Grummer-Strawn},
+           familyi={G\bibinithyphendelim S\bibinitperiod},
+           given={Laurence\bibnamedelima M.},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=7af8bb6c48b6d78000b61b8d13cc38d3}{%
+           family={Flegal},
+           familyi={F\bibinitperiod},
+           given={Katherine\bibnamedelima M.},
+           giveni={K\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+        {{hash=c7f75ed05f349f2af265afbdfb0ade61}{%
+           family={Mei},
+           familyi={M\bibinitperiod},
+           given={Zuguo},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=34ffc8c4be4a837843c4ac66c943a648}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={Rong},
+           giveni={R\bibinitperiod}}}%
+        {{hash=bc6e65496aa5635fa76fa4eb803488e1}{%
+           family={Curtin},
+           familyi={C\bibinitperiod},
+           given={Lester\bibnamedelima R.},
+           giveni={L\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=1cf9c8daed52d92cab6a1e8cecc5cc93}{%
+           family={Roche},
+           familyi={R\bibinitperiod},
+           given={Alex\bibnamedelima F.},
+           giveni={A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=43c3105329deabc820bb4e1ce6aecffa}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Clifford\bibnamedelima L.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {National Center for Health Statistics}%
+      }
+      \list{location}{1}{%
+        {Hyattsville, MD}%
+      }
+      \strng{namehash}{c490f3eb500f4dd81763abe70f8dcbec}
+      \strng{fullhash}{92c612a5bab2cb1345ab923163267811}
+      \strng{fullhashraw}{92c612a5bab2cb1345ab923163267811}
+      \strng{bibnamehash}{92c612a5bab2cb1345ab923163267811}
+      \strng{authorbibnamehash}{92c612a5bab2cb1345ab923163267811}
+      \strng{authornamehash}{c490f3eb500f4dd81763abe70f8dcbec}
+      \strng{authorfullhash}{92c612a5bab2cb1345ab923163267811}
+      \strng{authorfullhashraw}{92c612a5bab2cb1345ab923163267811}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{number}{246}
+      \field{title}{2000 {CDC} Growth Charts for the {United States}: Methods and Development}
+      \field{type}{Vital and Health Statistics, Series 11}
+      \field{year}{2002}
+    \endentry
+    \entry{cdcwtageinf}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=3e61cde714e4d5415048669c0ddf7f51}{%
+           family={{National Center for Health Statistics}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{fullhash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{fullhashraw}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{bibnamehash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{authorbibnamehash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{authornamehash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{authorfullhash}{3e61cde714e4d5415048669c0ddf7f51}
+      \strng{authorfullhashraw}{3e61cde714e4d5415048669c0ddf7f51}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Data Table of Infant Weight-for-Age Charts}
+      \field{urlday}{16}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.cdc.gov/growthcharts/data/zscore/wtageinf.csv
+      \endverb
+      \verb{url}
+      \verb https://www.cdc.gov/growthcharts/data/zscore/wtageinf.csv
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

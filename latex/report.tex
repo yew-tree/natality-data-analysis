@@ -1,0 +1,72 @@
+%=============================================================================
+%  REPORT TEMPLATE: MAIN FILE
+%
+%  One main file (this one), one preamble (config/preamble.tex), the front
+%  matter (config/frontmatter.tex), one file per chapter (chapters/) and per
+%  appendix (appendices/). Write in the chapter files. In this file, change
+%  only the two blocks below and, if you need it, the list of chapters.
+%
+%  Compile:  latexmk -pdf report
+%       or:  pdflatex report, biber report, pdflatex report, pdflatex report
+%  Overleaf: upload the zip of this folder as a new project.
+%=============================================================================
+\documentclass[letterpaper,11pt]{report}
+
+%------------------------------ Which document is this? ----------------------
+%  \ProjectModetrue   the MDC 4153 Data Project: executive summary, analysis
+%                     plan, answers #1 to #30, your code. Your replicate K is
+%                     printed on the cover and at the foot of every page.
+%  \ProjectModefalse  a professional report: every chapter of chapters/.
+\newif\ifProjectMode
+\ProjectModetrue
+
+%------------------------------ Document information --------------------------
+%  The cover, the headers, the footers, and the document-information page are
+%  built from these lines. Fill them in first.
+\newcommand{\TheTitle}{Vital Statistics for Maternal and Newborn Planning}
+\newcommand{\TheSubtitle}{What the National Birth Records of 1975 to 1977 Can Support}
+\newcommand{\TheShortTitle}{Vital Statistics Report}    % right side of every header
+\newcommand{\TheReportType}{Report to the Commission}     % Technical Report, White Paper, ...
+\newcommand{\TheAuthor}{Your Name}
+\newcommand{\TheAuthorTitle}{Student, MDC 4153 Mathematical Foundations of Data Analytics}
+\newcommand{\TheAuthorContact}{your.name@my.utsa.edu}
+\newcommand{\TheOrganization}{University of Texas at San Antonio}
+\newcommand{\TheClient}{Planning Commission for Maternal and Newborn Services}
+\newcommand{\TheClientDetail}{State of Texas}
+\newcommand{\TheVersion}{1.0}
+\newcommand{\TheDate}{December 2, 2026}
+\newcommand{\TheReplicate}{?}         % project: K, the day of the month of your birth
+\newcommand{\TheClassification}{}     % professional: e.g. Confidential (center of every footer)
+\newcommand{\TheObsolescenceDate}{}   % optional: date after which this version is to be discarded
+\newcommand{\TheLogo}{}               % optional: e.g. figures/logo.pdf; empty for none
+\newcommand{\TheDataStatement}{This report uses counts and shares computed from public-use
+  birth records. It contains no record-level data.}
+\newcommand{\TheRevisionHistory}{%    % one row per version: number & date & what changed \\
+  1.0 & \TheDate & First release. \\}
+
+\input{config/preamble}
+
+\begin{document}
+\input{config/frontmatter}
+
+\include{chapters/01_ExecutiveSummary}
+\ifProjectMode\else
+  \include{chapters/02_Introduction}
+\fi
+\include{chapters/03_AnalysisPlan}
+\ifProjectMode\else
+  \include{chapters/04_Data}
+  \include{chapters/05_Methods}
+  \include{chapters/06_Results}
+  \include{chapters/07_Discussion}
+  \include{chapters/08_Reproducibility}
+\fi
+
+\printbibliography[heading=bibintoc,title={References}]
+
+\appendix
+\ifProjectMode
+  \include{appendices/ProjectAnswers}
+\fi
+\include{appendices/SourceCode}
+\end{document}

@@ -1,0 +1,73 @@
+%=============================================================================
+%  EXECUTIVE SUMMARY
+%
+%  Written last, read first, and often the only part that a decision maker
+%  reads. Two pages at most: the length is measured on every run, and a red
+%  note appears under the table of contents when it runs long.
+%
+%  Rules that hold in any setting:
+%   - Lead with the answer. The first paragraph says what was asked and what
+%     the analysis found; the background comes later in the report, if at all.
+%   - Every finding carries a number that a reader can act on (per thousand
+%     births, one in five, the month), and the number comes from the code
+%     (generated/numbers.tex).
+%   - Plain words: the marital status of the mother, the classification of the
+%     child on the certificate. No variable names, no code, no jargon.
+%   - State every association as an association.
+%   - Say what the data cannot support. A reader who acts on this page alone
+%     must not be misled.
+%
+%  MDC 4153 project (Section 2.7 of the project document). The six items map
+%  onto the sections below:
+%   Key findings:  1. the definition adopted, your share with its 95 percent
+%                     interval, boys and girls, and how Texas compares;
+%                  2. the factors associated with underweight, in order, each
+%                     with the size of its contrast in words and in shares;
+%                  3. the factors associated with a previous fetal death, in
+%                     order;
+%                  4. the months in which births peak, with one figure;
+%                  5. what the model of a prenatal visit and the model with
+%                     delivery can each do, in one number that a commissioner
+%                     can act on.
+%   What the records cannot support:
+%                  6. the biases a reader must know (one certificate in two,
+%                     items some states do not report, ounces, the chart and
+%                     the births behind it, the second outcome), and what the
+%                     records leave open about newborn mortality.
+%=============================================================================
+\chapter*{Executive Summary}
+\phantomsection\addcontentsline{toc}{chapter}{Executive Summary}
+\markboth{Executive Summary}{Executive Summary}
+\ExecSummaryBegin
+
+\section*{Purpose}
+\placeholder{One paragraph: who asked, what they asked, which records answer it, and the one-sentence answer.}
+
+\section*{Key findings}
+\begin{keyfinding}
+\placeholder{The finding that a reader must take away, in one sentence, with its number.}
+\end{keyfinding}
+
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+  \item \placeholder{A finding in plain words, with a number a reader can act on.}
+  \item \placeholder{A finding in plain words, with a number a reader can act on.}
+  \item \placeholder{A finding in plain words, with a number a reader can act on.}
+  \item \placeholder{A finding in plain words, with a number a reader can act on.}
+  \item \placeholder{A finding in plain words, with a number a reader can act on.}
+\end{enumerate}
+
+% One figure at most, the one a reader can act on. For the project: the months
+% in which births peak (the curve of Figure 2.5-2 of the project document, or
+% your own). Remove the two percent signs at the start of each line below.
+%\begin{figure}[H]\centering
+%  \includegraphics[width=0.8\linewidth]{figures/project_fig7.png}
+%  \caption{What the figure shows, and on which records.}\label{fig:summary}
+%\end{figure}
+
+\section*{Recommendations}
+\placeholder{What the reader should do, and what each recommendation rests on. One or two sentences each.}
+
+\section*{What the data cannot support}
+\placeholder{The biases and gaps of the records that a reader must know before acting on the findings above.}
+
+\ExecSummaryEnd
