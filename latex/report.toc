@@ -14,7 +14,7 @@
 \contentsline {section}{Section 2.2. The outcome: an underweight newborn}{9}{section*.15}%
 \contentsline {subsection}{Answer \#3. The cutoff of girls}{9}{section*.16}%
 \contentsline {subsection}{Answer \#4. The interval and the whole table}{9}{section*.17}%
-\contentsline {subsection}{Answer \#5. Texas and the other areas}{9}{section*.18}%
+\contentsline {subsection}{Answer \#5. Texas and the other areas}{10}{section*.18}%
 \contentsline {subsection}{Answer \#6. The scale of the weights}{10}{section*.19}%
 \contentsline {subsection}{Answer \#7. The 3rd percentile}{10}{section*.21}%
 \contentsline {subsection}{Answer \#8. The births and the growth chart}{10}{section*.22}%
@@ -45,5 +45,5 @@
 \contentsline {subsection}{Answer \#29. Race as an input}{14}{section*.53}%
 \contentsline {subsection}{Answer \#30. The weight itself}{14}{section*.54}%
 \contentsline {chapter}{\numberline {B}Source Code and Computation Logs}{15}{appendix.B}%
-\contentsline {section}{\numberline {B.1}Script \texttt {code/example\_numbers.py}}{15}{section.B.1}%
-\contentsline {section}{\numberline {B.2}Log of \texttt {code/example\_numbers.py}}{16}{section.B.2}%
+\contentsline {section}{\numberline {B.1}Script \texttt {code/example\_numbers.py}}{15}{appendix.B.1}%
+\contentsline {section}{\numberline {B.2}Log of \texttt {code/example\_numbers.py}}{16}{appendix.B.2}%

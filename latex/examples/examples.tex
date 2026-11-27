@@ -1,0 +1,58 @@
+%=============================================================================
+%  EXAMPLES: numbers from code, an equation with a citation, a figure, a table,
+%  cross-references, and code. Read the source of this file next to its PDF.
+%  Delete this file, and the \input line that brings it in, before you hand
+%  the report in.
+%=============================================================================
+\begin{templatenote}[Template examples: delete this part in your report]
+This part shows how to put a number, an equation, a figure, a table, and code in the report. Read
+it next to its source, \texttt{examples/examples.tex}. The numbers and the figure come from
+\texttt{code/example\_numbers.py}.
+\end{templatenote}
+
+\paragraph{A number computed by code.}
+Type no result by hand. A script computes it and writes it as a macro in
+\texttt{generated/numbers.tex}; the text prints the macro. When the data or the code change, you run
+the script again and every number of the report follows. Example: at the 5th percentile of the CDC
+growth chart at birth, the cutoff is \ExampleCutoffBoys{}~g for boys and \ExampleCutoffGirls{}~g for
+girls.
+
+\paragraph{An equation with a citation.}
+The LMS method~\cite{kuczmarski2002} gives the weight $X$ that corresponds to a $z$-score $Z$, with
+the three parameters $L$, $M$, $S$ of the CDC table~\cite{cdcwtageinf}:
+\begin{equation}\label{eq:example-lms}
+  X = M\,(1 + L S Z)^{1/L}.
+\end{equation}
+Refer to it by its label: Equation~\eqref{eq:example-lms}.
+
+\paragraph{A figure.}
+Figure~\ref{fig:example-lms} plots Equation~\eqref{eq:example-lms} for both sexes. A caption says
+what the figure shows and on which records; the axes carry their units.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{figures/example_lms_curve.pdf}
+  \caption{Weight at birth that corresponds to each $z$-score of the CDC growth chart, by sex
+           (Equation~\ref{eq:example-lms}). Dashed line: $Z = \ExampleZ$, the 5th percentile.}
+  \label{fig:example-lms}
+\end{figure}
+
+\paragraph{A table.}
+Table~\ref{tab:example-cutoffs} gives the four cutoffs. Use \texttt{booktabs} rules (top, middle,
+bottom) and align numbers to the right.
+\begin{table}[htbp]
+  \centering
+  \caption{Cutoffs of the CDC growth chart at birth, in grams.}\label{tab:example-cutoffs}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Percentile & Boys & Girls \\
+    \midrule
+    5th ($Z = \ExampleZ$)      & \ExampleCutoffBoys      & \ExampleCutoffGirls \\
+    3rd ($Z = \ExampleZThree$) & \ExampleCutoffBoysThree & \ExampleCutoffGirlsThree \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Code.}
+A short expression goes in the sentence: \lstinline|np.percentile(w, 5)|. A file of code goes in
+Appendix~\ref{app:code}, printed from the file itself with \verb|\lstinputlisting|, so the report
+always shows the code that ran.
